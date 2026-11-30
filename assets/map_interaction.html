@@ -1,0 +1,44 @@
+<script>
+(() => {
+  // A local, dependency-free bridge from deck.gl's picked tooltip to a clickable callout.
+  if (window.quakewatchMapClick) return;
+  window.quakewatchMapClick = true;
+  const map = '[data-testid="stDeckGlJsonChart"][aria-label="World map of earthquake epicenters by magnitude"]';
+  let pressed;
+  document.addEventListener('pointerdown', (event) => {
+    const chart = event.target.closest?.(map);
+    const dot = event.target.matches?.('canvas') && chart?.querySelector('.qw-event-tip');
+    const id = dot?.dataset?.id;
+    pressed = id && /^[A-Za-z0-9_-]{1,80}$/.test(id) ? {
+      chart, id, x: event.clientX, y: event.clientY,
+      name: dot.querySelector('strong')?.textContent,
+      info: [dot.querySelector('span')?.textContent, dot.dataset.depth, dot.dataset.time]
+    } : null;
+  }, true);
+  document.addEventListener('pointerup', (event) => {
+    const point = pressed;
+    pressed = null;
+    if (!point || event.target.closest?.(map) !== point.chart ||
+        Math.hypot(point.x - event.clientX, point.y - event.clientY) > 6) return;
+    point.chart.querySelector('.qw-event-callout')?.remove();
+    const box = document.createElement('aside');
+    const heading = document.createElement('strong');
+    const summary = document.createElement('p');
+    const link = document.createElement('a');
+    const close = document.createElement('button');
+    box.className = 'qw-event-callout';
+    box.setAttribute('aria-label', 'Selected earthquake');
+    heading.textContent = point.name || point.id;
+    summary.textContent = point.info.filter(Boolean).join(' · ');
+    link.textContent = 'Open original USGS event';
+    link.href = 'https://earthquake.usgs.gov/earthquakes/eventpage/' + encodeURIComponent(point.id);
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    close.textContent = '×';
+    close.setAttribute('aria-label', 'Close event detail');
+    close.onclick = () => box.remove();
+    box.append(close, heading, summary, link);
+    point.chart.appendChild(box);
+  }, true);
+})();
+</script>

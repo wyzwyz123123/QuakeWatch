@@ -1,0 +1,141 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "generated": 1795860401000,
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month.geojson",
+    "title": "QuakeWatch reproducibility example: three unmodified USGS features",
+    "status": 200,
+    "api": "2.8.2",
+    "count": 3
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 1.86,
+        "place": "17 km SW of Lamont, CA",
+        "time": 1795859422460,
+        "updated": 1795859640921,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581016",
+        "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41581016.geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "automatic",
+        "tsunami": 0,
+        "sig": 53,
+        "net": "ci",
+        "code": "41581016",
+        "ids": ",ci41581016,",
+        "sources": ",ci,",
+        "types": ",nearby-cities,origin,phase-data,scitech-link,",
+        "nst": 50,
+        "dmin": 0.1133,
+        "rms": 0.2,
+        "gap": 46,
+        "magType": "ml",
+        "type": "earthquake",
+        "title": "M 1.9 - 17 km SW of Lamont, CA"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.06433,
+          35.171,
+          13.13
+        ]
+      },
+      "id": "ci41581016"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 1.06,
+        "place": "6 km NW of The Geysers, CA",
+        "time": 1795859317880,
+        "updated": 1795859415693,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75470671",
+        "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75470671.geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "automatic",
+        "tsunami": 0,
+        "sig": 17,
+        "net": "nc",
+        "code": "75470671",
+        "ids": ",nc75470671,",
+        "sources": ",nc,",
+        "types": ",nearby-cities,origin,phase-data,",
+        "nst": 12,
+        "dmin": 0.01067,
+        "rms": 0.02,
+        "gap": 72,
+        "magType": "md",
+        "type": "earthquake",
+        "title": "M 1.1 - 6 km NW of The Geysers, CA"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.796501159668,
+          38.8221664428711,
+          1.0900000333786
+        ]
+      },
+      "id": "nc75470671"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 1.7,
+        "place": "20 km ENE of Willow, Alaska",
+        "time": 1795858303050,
+        "updated": 1795858394625,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xochuy",
+        "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/aka2026xochuy.geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "automatic",
+        "tsunami": 0,
+        "sig": 44,
+        "net": "ak",
+        "code": "a2026xochuy",
+        "ids": ",aka2026xochuy,",
+        "sources": ",ak,",
+        "types": ",origin,phase-data,",
+        "nst": 23,
+        "dmin": 0.3,
+        "rms": 0.9,
+        "gap": 123,
+        "magType": "ml",
+        "type": "earthquake",
+        "title": "M 1.7 - 20 km ENE of Willow, Alaska"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -149.675,
+          61.813,
+          24.6
+        ]
+      },
+      "id": "aka2026xochuy"
+    }
+  ],
+  "bbox": [
+    -149.675,
+    35.171,
+    1.0900000333786,
+    -119.06433,
+    61.813,
+    24.6
+  ]
+}
